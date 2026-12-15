@@ -40,7 +40,7 @@ change must not break, and the commands that verify it.
   reserved bit, so its clock is always outside it (`pins::latched`, pinned to
   `LATCHED_PINMAP`).
 * The target is a build-time choice on one feature of four —
-  `rphal-rp2040`, `rphal-rp2350`, `embassy-rp2040` or `embassy-rp2350` — each
+  `rphal-rp2040`, `rphal-rp2350`, `embassy-rp2040` or `embassy-rp235xb` — each
   naming a backend family and a chip together; none is a default. `rphal-*` is the
   rp-hal port, `embassy-*` the embassy-rp one. `src/backend/mod.rs` is the only
   place the choice is read; `src/driver.rs`, `src/descriptor.rs` and `src/pins.rs`

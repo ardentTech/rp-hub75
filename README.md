@@ -13,7 +13,7 @@ a single target feature:
 
 - **`rphal-rp2350`**: the `rp-hal` backend on the RP2350 (`rp235x-hal`)
 - **`rphal-rp2040`**: the `rp-hal` backend on the RP2040 (`rp2040-hal`)
-- **`embassy-rp2350`**: the `embassy-rp` backend on the RP2350
+- **`embassy-rp235xb`**: the `embassy-rp` backend on the RP2350
 - **`embassy-rp2040`**: the `embassy-rp` backend on the RP2040
 
 Exactly one is required and none is a default.
@@ -181,7 +181,7 @@ Exactly one target feature is required, naming the backend and the chip together
 - `rphal-rp2040`: the `rp-hal` backend against `rp2040-hal`, for the RP2040
   (Cortex-M0+), `thumbv6m-none-eabi`. Also the RP2040 `memory.x`; the examples
   place the second-stage bootloader in `.boot2`.
-- `embassy-rp2350`: the `embassy-rp` backend, built with `embassy-rp/rp235xa`.
+- `embassy-rp235xb`: the `embassy-rp` backend, built with `embassy-rp/rp235xb`.
 - `embassy-rp2040`: the `embassy-rp` backend, built with `embassy-rp/rp2040`.
 
 None is a default: the aliases in `.cargo/config.toml` name a feature and the chip

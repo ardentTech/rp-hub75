@@ -5,7 +5,7 @@
 # `.cargo/config-rp2040.toml` / `.cargo/config-rp235x.toml`, and each points the
 # linker's `-L` at its own `memory/<chip>/memory.x`. A *single* feature picks the
 # HAL and the chip together (`rphal-rp2040`, `rphal-rp2350`, `embassy-rp2040`,
-# `embassy-rp2350`); every alias names a chip config and one feature, and no
+# `embassy-rp235xb`); every alias names a chip config and one feature, and no
 # feature is a default.
 #
 # Those per-chip files are the single place the settings live: cargo *appends* a
@@ -23,7 +23,7 @@
 # Each alias names its chip config file and its one target feature. No feature is
 # a default, and the config file is what supplies the chip's target, rustflags
 # and probe. The feature names a backend and a chip together: `rphal-rp2040`,
-# `rphal-rp2350`, `embassy-rp2040` or `embassy-rp2350`. A chip build names only
+# `rphal-rp2350`, `embassy-rp2040` or `embassy-rp235xb`. A chip build names only
 # what the library uses; the RT vector table, the picotool header, the
 # second-stage bootloader and the critical-section impl are each example
 # package's business.
@@ -33,9 +33,9 @@ build-rp2350 = "build --config .cargo/config-rp2350.toml --release --features rp
 build-rp2040 = "build --config .cargo/config-rp2040.toml --release --features rphal-rp2040"
 
 # The embassy-rp backend: the same chips, the `embassy-*` target features.
-build-embassy        = "build  --config .cargo/config-rp2350.toml --release --features embassy-rp2350"
-clippy-embassy       = "clippy --config .cargo/config-rp2350.toml --release --features embassy-rp2350"
-doc-embassy          = "doc    --config .cargo/config-rp2350.toml --no-deps --features embassy-rp2350"
+build-embassy        = "build  --config .cargo/config-rp2350.toml --release --features embassy-rp235xb"
+clippy-embassy       = "clippy --config .cargo/config-rp2350.toml --release --features embassy-rp235xb"
+doc-embassy          = "doc    --config .cargo/config-rp2350.toml --no-deps --features embassy-rp235xb"
 build-embassy-rp2040 = "build  --config .cargo/config-rp2040.toml --release --features embassy-rp2040"
 
 # The lint, doc and test passes the scripts use; they name the board too, so the

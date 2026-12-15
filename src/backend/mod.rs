@@ -30,12 +30,12 @@ pub use rphal::{Hub75Pins8, Hub75Pins16, PioPin};
 #[cfg(any(feature = "rphal-rp2040", feature = "rphal-rp2350"))]
 pub(crate) use rphal::{arm, clear_intr, intr_pending};
 
-#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp2350"))]
+#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp235xb"))]
 mod embassy;
-#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp2350"))]
+#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp235xb"))]
 #[doc(inline)]
 pub use embassy::{EmbassyPins, Hub75Pins8, Hub75Pins16, PioPin};
-#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp2350"))]
+#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp235xb"))]
 pub(crate) use embassy::{arm, clear_intr, intr_pending};
 
 /// The two PIO stream programs and the `Stream` pairing a program with its
@@ -45,7 +45,7 @@ pub(crate) use embassy::{arm, clear_intr, intr_pending};
 /// `pio::pio_asm!` program is the same type for either.
 mod programs;
 
-#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp2350"))]
+#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp235xb"))]
 pub use embassy_rp as hal;
 /// The HAL this build targets.
 ///
@@ -63,7 +63,7 @@ pub use rp2040_hal as hal;
 /// The RP2350 has four DMA interrupt lines and the RP2040 two, so lines 2 and 3
 /// exist only in an RP2350 build; an application cannot name them on the RP2040.
 pub(crate) fn line_index(irq: hal::pac::Interrupt) -> Option<u8> {
-    #[cfg(any(feature = "rphal-rp2350", feature = "embassy-rp2350"))]
+    #[cfg(any(feature = "rphal-rp2350", feature = "embassy-rp235xb"))]
     {
         if let hal::pac::Interrupt::DMA_IRQ_2 = irq {
             return Some(2);
@@ -134,7 +134,7 @@ impl<C: hal::dma::SingleChannel> ChannelSetup for C {
     }
 }
 
-#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp2350"))]
+#[cfg(any(feature = "embassy-rp2040", feature = "embassy-rp235xb"))]
 impl ChannelSetup for embassy::DmaChannel {
     fn id(&self) -> u8 {
         self.id()

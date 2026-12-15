@@ -10,7 +10,7 @@
 //!
 //! - **`rphal-rp2350`**: the `rp-hal` backend and the RP2350 (`rp235x-hal`)
 //! - **`rphal-rp2040`**: the `rp-hal` backend and the RP2040 (`rp2040-hal`)
-//! - **`embassy-rp2350`**: the `embassy-rp` backend and the RP2350
+//! - **`embassy-rp235xb`**: the `embassy-rp` backend and the RP2350
 //! - **`embassy-rp2040`**: the `embassy-rp` backend and the RP2040
 //!
 //! Exactly one is required, and none is a default.
@@ -144,7 +144,7 @@
 //!
 //! - `rphal-rp2350`: Enable the `rp-hal` backend for the RP2350 (`rp235x-hal`).
 //! - `rphal-rp2040`: Enable the `rp-hal` backend for the RP2040 (`rp2040-hal`).
-//! - `embassy-rp2350`: Enable the `embassy-rp` backend for the RP2350.
+//! - `embassy-rp235xb`: Enable the `embassy-rp` backend for the RP2350.
 //! - `embassy-rp2040`: Enable the `embassy-rp` backend for the RP2040.
 //! - `invert-clock`: Invert the clock signal by enabling the GPIO output
 //!   inverter on the clock pin. The default drives data that changes on the
@@ -183,19 +183,19 @@
     feature = "rphal-rp2040",
     feature = "rphal-rp2350",
     feature = "embassy-rp2040",
-    feature = "embassy-rp2350",
+    feature = "embassy-rp235xb",
 )))]
 compile_error!(
-    "enable one target feature: `rphal-rp2040`, `rphal-rp2350`, `embassy-rp2040` or `embassy-rp2350`"
+    "enable one target feature: `rphal-rp2040`, `rphal-rp2350`, `embassy-rp2040` or `embassy-rp235xb`"
 );
 
 #[cfg(any(
     all(feature = "rphal-rp2040", feature = "rphal-rp2350"),
     all(feature = "rphal-rp2040", feature = "embassy-rp2040"),
-    all(feature = "rphal-rp2040", feature = "embassy-rp2350"),
+    all(feature = "rphal-rp2040", feature = "embassy-rp235xb"),
     all(feature = "rphal-rp2350", feature = "embassy-rp2040"),
-    all(feature = "rphal-rp2350", feature = "embassy-rp2350"),
-    all(feature = "embassy-rp2040", feature = "embassy-rp2350"),
+    all(feature = "rphal-rp2350", feature = "embassy-rp235xb"),
+    all(feature = "embassy-rp2040", feature = "embassy-rp235xb"),
 ))]
 compile_error!("enable exactly one target feature");
 
