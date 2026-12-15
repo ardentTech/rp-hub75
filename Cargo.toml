@@ -18,7 +18,7 @@ name = "rp_hub75"
 rphal-rp2040 = ["dep:rp2040-hal"]
 rphal-rp2350 = ["dep:rp235x-hal"]
 embassy-rp2040 = ["dep:embassy-rp", "embassy-rp/rp2040"]
-embassy-rp2350 = ["dep:embassy-rp", "embassy-rp/rp235xa"]
+embassy-rp2350 = ["dep:embassy-rp", "embassy-rp/rp235xb"]
 
 invert-clock = []
 

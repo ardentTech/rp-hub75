@@ -55,7 +55,7 @@ embassy-time = { version = "0.5", features = ["tick-hz-1_000_000"] }
 # on the RP2040, the W25Q second-stage bootloader.
 [target."thumbv8m.main-none-eabihf".dependencies]
 embassy-rp = { version = "0.10", default-features = false, features = [
-    "rp235xa",
+    "rp235xb",
     "critical-section-impl",
     "rt",
     "time-driver",
