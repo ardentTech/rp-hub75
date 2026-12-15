@@ -2,7 +2,7 @@
 #
 # There is no default target and no default feature. The settings that depend on
 # the *chip* — target triple, rustflags, probe runner — live in the per-chip
-# `.cargo/config-rp2040.toml` / `.cargo/config-rp2350.toml`, and each points the
+# `.cargo/config-rp2040.toml` / `.cargo/config-rp235x.toml`, and each points the
 # linker's `-L` at its own `memory/<chip>/memory.x`. A *single* feature picks the
 # HAL and the chip together (`rphal-rp2040`, `rphal-rp2350`, `embassy-rp2040`,
 # `embassy-rp2350`); every alias names a chip config and one feature, and no
@@ -12,7 +12,7 @@
 # `--config` file's `rustflags` array to the base config's, so repeating them here
 # would pass `-Tlink.x` twice and define `FLASH` twice.
 #
-# `.cargo/config-rp2350.toml` carries the RP2350 build options, including a
+# `.cargo/config-rp235x.toml` carries the RP2350 build options, including a
 # RISC-V (Hazard3) alternative.
 
 [alias]

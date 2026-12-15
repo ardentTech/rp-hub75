@@ -1,6 +1,6 @@
 # RP2350 (Cortex-M33) build configuration.
 #
-# Selected with `--config .cargo/config-rp2350.toml` (the aliases in
+# Selected with `--config .cargo/config-rp235x.toml` (the aliases in
 # `.cargo/config.toml` do this) together with an rp-hal or embassy target feature
 # for this chip. This file, and the memory map it points the linker at, are the
 # chip's. Cargo appends a `--config` file's `rustflags` to the base config's, so
@@ -8,7 +8,7 @@
 #
 # The RP2350 has two Cortex-M33 cores, so the default is the hard-float Arm
 # target. A RISC-V (Hazard3) build is possible with
-#   cargo build --config .cargo/config-rp2350.toml --features rphal-rp2350 \
+#   cargo build --config .cargo/config-rp235x.toml --features rphal-rp2350 \
 #     --target riscv32imac-unknown-none-elf
 # which needs -Trp235x_riscv.x instead of -Tlink.x, see the rp-hal examples.
 
